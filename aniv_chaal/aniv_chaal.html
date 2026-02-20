@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💗</title>
+
+<style>
+:root{
+  --pink:#ffd6e8;
+  --blue:#e2f5ff;
+  --deep:#ff6fa5;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  text-align:center;
+  color:#444;
+  overflow-x:hidden;
+}
+
+/* PASSWORD GATE */
+#gate{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+input, textarea{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin-top:10px;
+  width:80%;
+}
+
+button{
+  margin-top:10px;
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:var(--deep);
+  color:white;
+  cursor:pointer;
+}
+
+/* cinematic opening */
+#opening{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:black;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9998;
+  animation:fadeOut 3s forwards 3s;
+}
+
+@keyframes fadeOut{
+  to{opacity:0; visibility:hidden;}
+}
+
+/* layout */
+.box{
+  background:white;
+  margin:30px auto;
+  padding:20px;
+  border-radius:20px;
+  width:90%;
+  max-width:520px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* slideshow */
+.slide{
+  width:100%;
+  border-radius:15px;
+}
+
+/* chat bubble */
+.chat{
+  background:#f1f1f1;
+  padding:10px 15px;
+  border-radius:15px;
+  margin:8px;
+  display:inline-block;
+}
+.me{ background:#ffd6e8; }
+
+/* sakura */
+.sakura{
+  position:fixed;
+  top:-10px;
+  animation:fall linear forwards;
+}
+@keyframes fall{ to{ transform:translateY(110vh);} }
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<div id="gate">
+  <h2>🔐 Password Cinta</h2>
+  <input type="password" id="pass" placeholder="coba tebak">
+  <button onclick="checkPass()">Masuk 💗</button>
+  <p id="wrong" style="color:red;"></p>
+</div>
+
+<!-- OPENING -->
+<div id="opening">
+  <h1>💗 Our Love Story 💗</h1>
+  <p>Every moment with you is my favorite</p>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="sorai.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN CONTENT -->
+<div id="content" style="display:none">
+
+<div class="box">
+  <h2>🎧 dengerinn musik naa jugaa sayangg</h2>
+<button onclick="music.play()">▶ Play</button>
+<button onclick="music.pause()">⏸ Pause</button>
+  Volume<br>
+  <input type="range" min="0" max="1" step="0.1" onchange="music.volume=this.value">
+</div>
+
+<div class="box">
+  <h2>📸 Liat sampai abis slide naa</h2>
+  <img id="slide" class="slide" src="foto/foto1.jpeg">
+</div>
+
+<div class="box">
+  <h2>🌸 sedikit spill hal Kecil yang akuu sukaa sksksk</h2>
+  <div id="smileList" style="text-align:left; line-height:1.8; font-size:15px;"></div>
+</div>
+
+
+<div class="box">
+  <h2>💌 jangan bosen membacaa yaa sayangg</h2>
+  <p id="letter"></p>
+</div>
+
+<div class="box">
+  <h2>💌 lesgoo tulis sesuatu untukk akuu</h2>
+  <textarea id="reply" placeholder="tulis pesan kamuu di sini"></textarea><br>
+  <button onclick="sendReply()">sudaa yakin? klik ini untuk kirim 💗</button>
+  <p id="showReply"></p>
+</div>
+
+<div class="box">
+  <h2>📱 Tempat Pertama Kita Bertemu sksksksk</h2>
+  <p>Kisah kita dimulai dari sebuah chat sederhana di Telegram 💙</p>
+
+  <div style="background:#e6f2ff; padding:15px; border-radius:15px; text-align:left;">
+    
+    <div style="background:white; padding:8px 12px; border-radius:12px; width:fit-content; margin-bottom:8px;">
+      aloooo achaa
+    </div>
+
+    <div style="background:#cfe9ff; padding:8px 12px; border-radius:12px; width:fit-content; margin-left:auto;">
+      alooo jugaa
+    </div>
+
+    <div style="background:white; padding:8px 12px; border-radius:12px; width:fit-content; margin-top:8px;">
+      mungkin kalau kamu ndda inisiatif chat aku luann, kita ndda bakal kenal heeheh 💗
+    </div>
+
+  </div>
+</div>
+
+<div class="box">
+  <h2>🎥 Nddaa tau ini vidio ajaa</h2>
+  <video width="100%" controls style="border-radius:15px">
+    <source src="vidio/vid1.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="box">
+  <h2>🎯 adaaa quiz buat kamuu</h2>
+  <p>Siapa yang pertama bilang sayang? hehehee</p>
+  <button onclick="quiz(true)">Aku</button>
+  <button onclick="quiz(false)">Kamu</button>
+</div>
+
+<div class="box">
+  <h2>🌸 klik ini untuk bunga bunga cantip sayanggg</h2>
+  <button onclick="startSakura()">Aktifkan 🌸</button>
+</div>
+
+<div class="box">
+  <h2>💍 Will you stay forever?</h2>
+  <button onclick="stayForever()">Yes, always 💗</button>
+</div>
+
+</div>
+
+<script>
+// PASSWORD
+function checkPass(){
+  if(document.getElementById("pass").value==="2202"){
+    document.getElementById("gate").style.display="none";
+    document.getElementById("content").style.display="block";
+    music.play();
+  } else {
+    document.getElementById("wrong").innerText="KOK BISA SALAHH SIH APAASII 😢";
+  }
+}
+
+// slideshow
+let slides=["foto/foto1.jpeg","foto/foto2.jpeg","foto/foto3.jpeg","foto/foto4.jpeg","foto/foto5.jpeg","foto/foto6.jpeg","foto/foto7.jpeg","foto/foto8.jpeg","foto/foto9.jpeg","foto/foto10.jpeg","foto/foto11.jpeg","foto/foto12.jpeg","foto/foto13.jpeg","foto/foto14.jpeg","foto/foto15.jpeg","foto/foto16.jpeg","foto/foto17.jpeg","foto/foto18.jpeg","foto/foto19.jpeg","foto/foto20.jpeg","foto/foto21.jpeg","foto/foto22.jpeg","foto/foto23.jpeg","foto/foto24.jpeg","foto/foto25.jpeg","foto/foto26.jpeg"];
+let i=0;
+setInterval(()=>{
+  i=(i+1)%slides.length;
+  document.getElementById("slide").src=slides[i];
+},3000);
+
+// typing letter
+const text="dear pacar akuu alika.sayangg, trimaaci banyaa buat semua cinta dan kasih sayang yang kamu kasih ke akuu. maaci uda mau bertahan sama akuu, karena aku beneran merasa di cinta sama orang yang ndda perna aku duga (yaitu kamu), di cintai sama orang yang cantikk, lucuu, gemass, itu semua bikin aku senyum heppi karena ternyata masii ada yang cinta ke aku segini dalem naa, ada yang bener bener takut kehilangan akuu. trimaaci juga ya sudaa selalu sabar ngadepin aku yang sikap dan sifat naa ini tida konsisten setiap waktuu. setiapp apa yang kamu perbuat , aku sukaa, setiap apa yang kamu kasii, aku sukaa semua naa. aku ndda akan perna berhentii buat bilang maakasi karna kamu suda segini naa sama kamuu. meskipun aku banya kurang naa, aku sadar kok aku belum bisa jadi versi terbaik buat kamuu, pasti banya sifat dan sikap aku yang bener2 ngeselin, aku minta maap yaa :(, kita sama sama belajarr buat satu sama lain yaa sayangg, aku juga ga sesempurna itu buat kamuu. trimaasi juga ya sudaa mauu ada di atas keraguan ku. aku minta maap untuk semua hal yang nyakitin kamu, kamu ndda perlu minta maap agii karena aku selalu maapin kamu. sayangg jangan rusak semua kepercayaan aku yaaa, cara kita mencintai satu sama lain itu bedaa, aku punya pikiran yang beda dan kamu punya pikiran yang bedaa, aku harap kamu selalu ada ruang untuk pahami pola pokir ku yang rumit ini sayangg. maap juga yaa kalau kamu sering pusing sama isi kepala ku. intinaa trimaaci buat semua hal baik naa sayangg. AKUU SAYANGG KAMUUU, I LOVEE YOU, I LOVE YOU MORE N MORE, I LOVE YOUU IN THE WORD SAYANGGGG 💗";
+let j=0;
+function typeLetter(){
+ if(j<text.length){
+  document.getElementById("letter").innerHTML+=text.charAt(j);
+  j++;
+  setTimeout(typeLetter,40);
+ }
+}
+typeLetter();
+
+// reply message
+function sendReply(){
+  let msg=document.getElementById("reply").value;
+  document.getElementById("showReply").innerText="Pesan darimu: "+msg+" 💗";
+}
+
+// sakura
+function startSakura(){
+ setInterval(()=>{
+  const s=document.createElement("div");
+  s.className="sakura";
+  s.innerHTML="🌸";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+ },300);
+}
+
+// quiz
+function quiz(ans){
+  if(ans){
+    alert("yeyyyy benar! 💗");
+  } else {
+    alert("benar juga sih! 😆 tapi aku dulu sayang wleee!");
+  }
+}
+
+// stay forever
+function stayForever(){
+  alert("Aku pilihh kamu, selalu sayanggg 💗");
+}
+
+// hidden easter egg
+document.body.addEventListener("click", e=>{
+  if(Math.random()<0.08){
+    alert("💗 I love you more n moree sayangg acuuu 💗");
+  }
+});
+
+
+</script>
+
+<script>
+const smiles = [
+  "kamu puji aku selaluuu' 🍜",
+  "kamu panggil akuu 'princess' 🌙",
+  "pesan random kamu yang bikin aku ketawa 😆",
+  "kamu call aku kalau mau bobooo meskipun kita agi marahann 🤍",
+  "kamu selalu bilang 'i love you n aku sayang kamu' kalau mau boboo 💗",
+  "kamuu post akuuu 📩"
+];
+
+let sIndex = 0;
+
+function showSmiles(){
+  if(sIndex < smiles.length){
+    const item = document.createElement("div");
+    item.style.opacity = 0;
+    item.style.transform = "translateY(10px)";
+    item.style.transition = "0.6s";
+
+    item.innerHTML = "🌸 " + smiles[sIndex];
+
+    document.getElementById("smileList").appendChild(item);
+
+    setTimeout(()=>{
+      item.style.opacity = 1;
+      item.style.transform = "translateY(0)";
+    },100);
+
+    sIndex++;
+    setTimeout(showSmiles, 900);
+  }
+}
+
+showSmiles();
+</script>
+
+
+</body>
+</html>
